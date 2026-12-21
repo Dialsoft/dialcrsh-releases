@@ -4,11 +4,11 @@
   "version": "1.3",
   "tag": "DIALCRSH-v1.3",
   "published": "2026-12-20",
-  "setup": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3-Setup.exe",
+  "setup": "https://github.com/Dialsoft/dialcrsh-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3-Setup.exe",
   "setup_size": 210373,
-  "zip": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3.zip",
+  "zip": "https://github.com/Dialsoft/dialcrsh-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3.zip",
   "zip_size": 59928,
-  "release": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/tag/DIALCRSH-v1.3",
-  "notes": "https://raw.githubusercontent.com/Dialsoft/dialsoft-bbs-releases/main/DIALCRSH/RELEASE_NOTES.md",
-  "install": "https://raw.githubusercontent.com/Dialsoft/dialsoft-bbs-releases/main/DIALCRSH/INSTALL.TXT"
+  "release": "https://github.com/Dialsoft/dialcrsh-releases/releases/tag/DIALCRSH-v1.3",
+  "notes": "https://raw.githubusercontent.com/Dialsoft/dialcrsh-releases/main/RELEASE_NOTES.md",
+  "install": "https://raw.githubusercontent.com/Dialsoft/dialcrsh-releases/main/INSTALL.TXT"
 }
