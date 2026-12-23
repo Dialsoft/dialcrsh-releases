@@ -11,6 +11,7 @@ Every file it installs is prefixed `DIAL`; the installer works only inside your 
 
 - **DIALCRSH-vX.Y-Setup.exe**: double-click installer
 - **DIALCRSH-vX.Y.zip**: the same files to copy by hand
+- **DIALSTRT.EXE** (v1.4 and up): just the startup checker, for a BBS that will not start
 - release notes on the release page
 
 Older versions: [all releases](https://github.com/Dialsoft/dialcrsh-releases/releases).
