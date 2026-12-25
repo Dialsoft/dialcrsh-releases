@@ -7,6 +7,18 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALCRSH.RLN.
 
+## v1.3.1 (2026-12-25) The Dialsoft installer
+
+> The same installer as DIALMENU, with the animated logo
+
+- New installer and uninstaller: animated Dialsoft logo, live checks of the
+  folder, a progress bar, and a last page that says what to do next.
+- It finds the BBS on other drives.
+- A Dialsoft group in the Start menu, and a desktop shortcut if you want one.
+- Uninstall from Windows Settings > Apps. The crash history and the report
+  stay unless you tick the box to delete them.
+- The program itself is the same as v1.3.
+
 ## v1.3 (2026-12-20) Support file, test suite, fixes
 
 New
