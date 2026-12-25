@@ -7,6 +7,44 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALCRSH.RLN.
 
+## v1.5.1 (2026-12-24) New installer
+
+> A new installer and uninstaller, with the Dialsoft logo animation
+
+- Every build now has a revision number of its own, such as 1.5.1. The last
+  number goes up with each build, and the file name, the setup and uninstall
+  windows, Windows Settings, the program and these notes all show it.
+- **New installer.** It checks your folder as you type, finds the version you have, and says what to do next when it is done. Your settings and data are kept, as before.
+- **Shortcuts.** A Dialsoft group in the Start menu, and a desktop shortcut if you want one.
+- **New uninstaller.** It lists what goes and what stays. Your data is only deleted when you tick the box and confirm it.
+- **Listed in Windows Settings > Apps**, so you can remove it there too. For this, Setup now writes one registry entry.
+- `DIALINST.LOG` in the DIALCRSH folder records what Setup did.
+- The program itself has not changed.
+
+## v1.4 (2026-12-23) Startup checker
+
+New
+- DIALSTRT.EXE, for a BBS that won't start. It tells you whether Btrieve is
+  what stops it, and what to do. It checks:
+  - the last stop recorded in GALCAT.OUT;
+  - a BBS or Btrieve engine (W32MKDE.EXE) that is already running or stuck;
+  - missing, damaged or blocked WBTRV32.DLL and W32MKDE.EXE;
+  - a missing, locked or read-only data file, and a protected BBS folder;
+  - whether WGSAPPGO.EXE is set to run as Administrator, which the v10 guide
+    requires;
+  - a real, read-only test open through the BBS's own Btrieve, as a normal
+    user and, if that fails, as Administrator.
+- It changes no BBS file or setting, never ends a program, and leaves
+  Btrieve alone while any BBS is running on the PC.
+- It is one program with nothing to install, and is also offered on its own
+  on the release page.
+
+Not yet tested
+- Tested with a stand-in for Btrieve. The real Btrieve engine and the real
+  Windows Administrator prompt have not been tried yet.
+
+DIALCRSH.EXE itself works as in v1.3.
+
 ## v1.3.1 (2026-12-25) The Dialsoft installer
 
 > The same installer as DIALMENU, with the animated logo

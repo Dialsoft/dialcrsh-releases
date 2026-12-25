@@ -1,6 +1,7 @@
 # ---------------------------------------------------------------------------
 # Creates a GitHub release for every dist/<TAG>/ folder that has no release
-# yet. Each folder holds <TAG>.zip, <TAG>-Setup.exe, notes.md and title.txt,
+# yet. Each folder holds <TAG>.zip, <TAG>-Setup.exe, any single programs offered
+# by themselves (DIALSTRT.EXE), notes.md and title.txt,
 # built from the private source repo Dialsoft/dialcrsh. No source code is kept
 # in this repository. Then refreshes latest.json for dialsoft.com.
 # By Marc (Dialsoft) and Claude (Anthropic AI).
@@ -26,7 +27,7 @@ jobs:
           for D in $(ls -d dist/*/ | sort -V); do
             TAG=$(basename "$D")
             if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already released"; continue; fi
-            gh release create "$TAG" "$D$TAG.zip" "$D$TAG-Setup.exe" --target "$GITHUB_SHA" \
+            gh release create "$TAG" "$D"*.zip "$D"*.[eE][xX][eE] --target "$GITHUB_SHA" \
               --title "$(cat "$D/title.txt")" --notes-file "$D/notes.md"
           done
       # Refresh latest.json (newest version + download links) for dialsoft.com,
