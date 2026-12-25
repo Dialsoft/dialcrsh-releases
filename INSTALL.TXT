@@ -1,4 +1,4 @@
-DIALCRSH v1.3.1 - crash tracker for Worldgroup / MBBS v10
+DIALCRSH v1.5.1 - crash tracker for Worldgroup / MBBS v10
 =======================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -14,8 +14,21 @@ Use
   (the BBS root), adds any new crashes to its history, and opens the report
   DIALCRSH.HTM in your browser. Run it after a crash, or any time.
 
+BBS won't start?  DIALSTRT.EXE
+  Double-click DIALSTRT.EXE. It checks whether Btrieve (WBTRV32.DLL and its
+  engine W32MKDE.EXE, "MKDE Workstation" in Task Manager) is what stops the
+  BBS, and tells you what to do. It opens one BBS data file through Btrieve,
+  read-only, the way the BBS does at startup. If that fails it offers to try
+  again as Administrator, which shows whether missing rights are the cause.
+  It changes no BBS file or setting, never ends a program, and skips the
+  Btrieve test while any BBS is running on the PC. It works from any folder;
+  if your BBS isn't in \BBSV10, use: DIALSTRT D:\MYBBS
+  The result is saved as DIALSTRT.TXT beside the program.
+
 Files (all in C:\BBSV10\DIALCRSH)
   DIALCRSH.EXE   the program
+  DIALSTRT.EXE   the startup checker
+  DIALSTRT.TXT   the startup checker's last result
   DIALCRSH.DAT   crash history (created and updated by the program)
   DIALCRSH.HTM   the report it writes
   DIALCRSH_SUPPORT.TXT
@@ -28,7 +41,7 @@ Optional, from a command prompt
   DIALCRSH /SUPPORT file               other support file name
   DIALCRSH /NOOPEN                     don't open the browser (for nightly events)
 
-src\DIALCRSH.C is the source code, kept for the record.
+src\DIALCRSH.C and src\DIALSTRT.C are the source code, kept for the record.
 
 TESTING
   Every build runs an automatic test suite first (tests/run_tests.sh) and
@@ -47,6 +60,9 @@ SOURCES
   - The crash dump layout is read from real GALEXCEP.OUT / GALCAT.OUT
     files written by WGSERVER.EXE 10.00 and 10.33. It is not formally
     documented.
+  - MBBS-v10 wiki Quick start guide, and Developer's Guide chapter 1:
+    WGSAPPGO.EXE must run as Administrator or Btrieve fails (error 20).
+  - Btrieve 6.15 patch notes (btrw32ce.txt): status 20 and W32MKDE.EXE.
   - Microsoft Learn, EXCEPTION_RECORD structure (the address an access
     violation tried to read or write), and the Win32 calls used.
   - Fowler/Noll/Vo FNV-1a hash (IETF draft-eastlake-fnv), for crash ids.
