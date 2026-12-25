@@ -7,7 +7,9 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALCRSH.RLN.
 
-## v1.4 (2026-12-23) Startup checker
+## v1.4.0 (2026-12-25) Startup checker
+
+> A new checker that says why a BBS won't start
 
 New
 - DIALSTRT.EXE, for a BBS that won't start. It tells you whether Btrieve is
@@ -29,7 +31,19 @@ Not yet tested
 - Tested with a stand-in for Btrieve. The real Btrieve engine and the real
   Windows Administrator prompt have not been tried yet.
 
-DIALCRSH.EXE itself works as in v1.3.
+DIALCRSH.EXE itself works as in v1.3.1.
+
+## v1.3.1 (2026-12-25) The Dialsoft installer
+
+> The same installer as DIALMENU, with the animated logo
+
+- New installer and uninstaller: animated Dialsoft logo, live checks of the
+  folder, a progress bar, and a last page that says what to do next.
+- It finds the BBS on other drives.
+- A Dialsoft group in the Start menu, and a desktop shortcut if you want one.
+- Uninstall from Windows Settings > Apps. The crash history and the report
+  stay unless you tick the box to delete them.
+- The program itself is the same as v1.3.
 
 ## v1.3 (2026-12-20) Support file, test suite, fixes
 

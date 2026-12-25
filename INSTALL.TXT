@@ -1,4 +1,4 @@
-DIALCRSH v1.4 - crash tracker for Worldgroup / MBBS v10
+DIALCRSH v1.4.0 - crash tracker for Worldgroup / MBBS v10
 =======================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 

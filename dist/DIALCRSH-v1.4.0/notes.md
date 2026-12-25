@@ -1,4 +1,6 @@
 
+> A new checker that says why a BBS won't start
+
 New
 - DIALSTRT.EXE, for a BBS that won't start. It tells you whether Btrieve is
   what stops it, and what to do. It checks:
@@ -19,5 +21,5 @@ Not yet tested
 - Tested with a stand-in for Btrieve. The real Btrieve engine and the real
   Windows Administrator prompt have not been tried yet.
 
-DIALCRSH.EXE itself works as in v1.3.
+DIALCRSH.EXE itself works as in v1.3.1.
 
