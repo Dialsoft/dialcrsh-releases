@@ -1,14 +1,14 @@
 {
   "name": "DIALCRSH",
   "description": "Crash tracker: reads the BBS crash logs and names the likely culprits",
-  "version": "1.3.1",
-  "tag": "DIALCRSH-v1.3.1",
-  "published": "2026-12-25",
-  "setup": "https://github.com/Dialsoft/dialcrsh-releases/releases/download/DIALCRSH-v1.3.1/DIALCRSH-v1.3.1-Setup.exe",
-  "setup_size": 346206,
-  "zip": "https://github.com/Dialsoft/dialcrsh-releases/releases/download/DIALCRSH-v1.3.1/DIALCRSH-v1.3.1.zip",
-  "zip_size": 60146,
-  "release": "https://github.com/Dialsoft/dialcrsh-releases/releases/tag/DIALCRSH-v1.3.1",
+  "version": "1.5.1",
+  "tag": "DIALCRSH-v1.5.1",
+  "published": "2026-12-24",
+  "setup": "https://github.com/Dialsoft/dialcrsh-releases/releases/download/DIALCRSH-v1.5.1/DIALCRSH-v1.5.1-Setup.exe",
+  "setup_size": 358838,
+  "zip": "https://github.com/Dialsoft/dialcrsh-releases/releases/download/DIALCRSH-v1.5.1/DIALCRSH-v1.5.1.zip",
+  "zip_size": 94144,
+  "release": "https://github.com/Dialsoft/dialcrsh-releases/releases/tag/DIALCRSH-v1.5.1",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialcrsh-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialcrsh-releases/main/INSTALL.TXT"
 }
