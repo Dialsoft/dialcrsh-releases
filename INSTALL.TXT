@@ -1,70 +1,120 @@
-DIALCRSH v1.5.1 - crash tracker for Worldgroup / MBBS v10
-=======================================================
+DIALCRSH v2.0.1 - crash tracker for The Major BBS v10
+=====================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
-Nothing to install. DIALCRSH.EXE is a single program that only uses
-files already built into Windows.
+DIALCRSH finds out why your BBS crashed.  It keeps every crash, names the
+likely culprit, and shows what was going on: who was on, where they were, and
+what happened in the last minutes.  It has two halves that share one archive:
+  - DIALCRSH.EXE, a window in Windows.  Works even when the BBS won't start.
+  - DIALCRSH.DLL, a module in the BBS: screens for sysops, and a flight
+    recorder that keeps what a crash log does not say.
 
-Setup
-  Run DIALCRSH-vX.Y-Setup.exe, or copy DIALCRSH.EXE into C:\BBSV10\DIALCRSH\
-  (it creates DIALCRSH.DAT on first run)
+INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Run DIALCRSH-v2.0.1-Setup.exe and check the folder (C:\BBSV10).
+   If Windows says "Windows protected your PC", that is because the file is
+   new and unsigned: click "More info", then "Run anyway".
+3. Start the BBS and look for DIALCRSH LOADED in the audit trail.
+4. Log on as Sysop and type /CRASH at a menu.
+The crash history of an earlier version is found and kept.
 
-Use
-  Double-click DIALCRSH.EXE. It reads ..\GALEXCEP.OUT and ..\GALCAT.OUT
-  (the BBS root), adds any new crashes to its history, and opens the report
-  DIALCRSH.HTM in your browser. Run it after a crash, or any time.
+PORTABLE
+- Everything: shut the BBS down and unzip into C:\BBSV10, keeping folders.
+- Only the Windows part: DIALCRSH.EXE is one file that needs nothing else.
+  Put it anywhere, start it, and choose the BBS folder.
 
-BBS won't start?  DIALSTRT.EXE
-  Double-click DIALSTRT.EXE. It checks whether Btrieve (WBTRV32.DLL and its
-  engine W32MKDE.EXE, "MKDE Workstation" in Task Manager) is what stops the
-  BBS, and tells you what to do. It opens one BBS data file through Btrieve,
-  read-only, the way the BBS does at startup. If that fails it offers to try
-  again as Administrator, which shows whether missing rights are the cause.
-  It changes no BBS file or setting, never ends a program, and skips the
-  Btrieve test while any BBS is running on the PC. It works from any folder;
-  if your BBS isn't in \BBSV10, use: DIALSTRT D:\MYBBS
-  The result is saved as DIALSTRT.TXT beside the program.
+IF DIALCRSH LOADED IS NOT IN THE AUDIT TRAIL
+DIALCRSH asks the BBS to load it without a menu page.  If yours does not, add
+a module page for "DIALCRSH Crash Tracker" on a menu only sysops can reach, and
+restart.  Choosing that page opens the tracker, just like /CRASH.
 
-Files (all in C:\BBSV10\DIALCRSH)
-  DIALCRSH.EXE   the program
-  DIALSTRT.EXE   the startup checker
-  DIALSTRT.TXT   the startup checker's last result
-  DIALCRSH.DAT   crash history (created and updated by the program)
-  DIALCRSH.HTM   the report it writes
-  DIALCRSH_SUPPORT.TXT
-                 everything in one text file: send this to Claude for analysis
+IN WINDOWS
+Start DIALCRSH from the Start menu.  New crashes show up by themselves.
+- Left: every crash, by date, culprit, kind or status.  Type to find one.
+- Right: what stands out, the timeline, who was on, the call chain, the text of
+  the log, and charts.
+- Mark a cause as fixed, watched or ignored, and write a note.  If a fixed
+  cause crashes the BBS again, it shows as "Back".
+- Report: all crashes, some days, one module or one crash, as a web page, for
+  the printer, by e-mail or for Excel.
+- Share: one crash as text, e-mail, web page or link.
+- Rest the mouse on anything to see what it does.
 
-Optional, from a command prompt
-  DIALCRSH C:\oldlogs                  scan every *.OUT in a folder
+ON THE BBS
+/CRASH opens the same archive for sysops, with one more page: Live, which shows
+what a crash would find right now.  Only holders of the SYSOP key see it; for
+anybody else the command does not exist.
+
+THE FLIGHT RECORDER
+While the BBS runs, the module keeps who is on, in which module, from which
+address, what they typed last, and how busy the PC is.  After a crash that is
+put beside the crash log.  Each of these can be turned off by itself, in the
+Settings of the window or with /CRASH, 5.  Changes work at once.
+- It stays on your PC.  Nothing is sent anywhere.
+- What callers type in secret (stars on the screen), lines that are only a long
+  number, and what is typed before logging on are never kept.  A line such as
+  "/password hello" is kept as "/password".
+- A caller's private words in a chat are lines too.  RECCMD = 1 keeps only the
+  first word of each line, 0 keeps nothing.
+- Crash logs and the audit trail also hold names and addresses.  Reports and
+  sharing leave them out unless you choose otherwise.
+
+BBS WON'T START?  DIALSTRT.EXE
+Double-click DIALSTRT.EXE.  It checks whether Btrieve (WBTRV32.DLL and its
+engine W32MKDE.EXE, "MKDE Workstation" in Task Manager) is what stops the BBS,
+and tells you what to do.  It opens one BBS data file through Btrieve,
+read-only, the way the BBS does at startup.  If that fails it offers to try
+again as Administrator, which shows whether missing rights are the cause.
+It changes no BBS file or setting, never ends a program, and skips the Btrieve
+test while any BBS is running on the PC.  It works from any folder; if your BBS
+isn't in \BBSV10, use: DIALSTRT D:\MYBBS
+The result is saved as DIALSTRT.TXT beside the program.
+
+FILES (in C:\BBSV10\DIALCRSH; the .DLL, .MDF and .MSG are in C:\BBSV10)
+  DIALCRSH.DAT   the crash history        DIALCRSH.NOT   status and notes
+  DIALCRSH.REC   the recording going on   REC\           earlier recordings
+  DIALCRSH.CFG   settings of the module   DIALCRSH.INI   settings of the window
+  REPORTS\       reports you made         DIALCRSH.RLN   release notes
+  DIALCRSH_SUPPORT.TXT  everything in one text file, for whoever helps you
+
+FROM A COMMAND PROMPT OR A NIGHTLY EVENT
+  DIALCRSH /REPORT                     read the logs, open the report
+  DIALCRSH /REPORT /NOOPEN             the same without opening it
+  DIALCRSH /SCAN                       only bring the history up to date
   DIALCRSH /LIST                       print the summary only
+  DIALCRSH /HIDE                       no names and addresses in the report
+  DIALCRSH /CSV file                   also write a table for Excel
+  DIALCRSH C:\oldlogs                  read every *.OUT in a folder
   DIALCRSH /NOTE GALTCPIP.DLL "text"   note shown next to a culprit
-  DIALCRSH /SUPPORT file               other support file name
-  DIALCRSH /NOOPEN                     don't open the browser (for nightly events)
-
-src\DIALCRSH.C and src\DIALSTRT.C are the source code, kept for the record.
+  DIALCRSH /BBS D:\MYBBS               open the window for another BBS
+Up to v1.5.1 DIALCRSH without options wrote the report.  Now it opens the
+window; use /REPORT for the report.
 
 TESTING
   Every build runs an automatic test suite first (tests/run_tests.sh) and
-  stops if anything fails. It checks the parsing and blame rules, runs the
-  real program on synthetic crash logs (tests/fixtures, no real caller
-  data), feeds it 250 damaged or hostile log files that must never crash
-  it, and checks versions, credits and installer rules. The tests run with
-  AddressSanitizer and UndefinedBehaviorSanitizer, which catch memory
-  errors.
+  stops if anything fails.  It checks the parsing and blame rules, runs the
+  program on made-up crash logs (tests/fixtures, no real caller data), feeds
+  it 250 damaged or hostile log files that must never crash it, puts a made-up
+  audit trail and recording beside a crash, checks that hidden names stay
+  hidden, and runs the module on a stand-in BBS with eight callers.  On real
+  Windows the window, the flight recorder and the installer are tried as well.
+  The tests run with AddressSanitizer and UndefinedBehaviorSanitizer, which
+  catch memory errors.
 
 SOURCES
   - MBBS v10 module SDK and Developer's Guide (TheMajorBBS on GitHub,
-    MBBS-v10-module-SDK). inc/GCOMM.H declares catastro(), the call
-    behind every GALCAT.OUT entry. inc/MAJORBBS.H declares shocst(), the
+    MBBS-v10-module-SDK).  inc/GCOMM.H declares catastro(), the call behind
+    every GALCAT.OUT entry.  inc/MAJORBBS.H declares shocst(), the
     printf-style audit trail writer seen in many crash call chains.
-  - The crash dump layout is read from real GALEXCEP.OUT / GALCAT.OUT
-    files written by WGSERVER.EXE 10.00 and 10.33. It is not formally
-    documented.
+  - The crash dump layout is read from real GALEXCEP.OUT / GALCAT.OUT files
+    written by WGSERVER.EXE 10.00 and 10.33, the audit trail layout from a real
+    wgsaudit.adt.  Neither is formally documented.
   - MBBS-v10 wiki Quick start guide, and Developer's Guide chapter 1:
     WGSAPPGO.EXE must run as Administrator or Btrieve fails (error 20).
   - Btrieve 6.15 patch notes (btrw32ce.txt): status 20 and W32MKDE.EXE.
   - Microsoft Learn, EXCEPTION_RECORD structure (the address an access
     violation tried to read or write), and the Win32 calls used.
+  - RFC 1951 (deflate) and RFC 4648 (base64url), for links.
   - Fowler/Noll/Vo FNV-1a hash (IETF draft-eastlake-fnv), for crash ids.
 
 CREDITS

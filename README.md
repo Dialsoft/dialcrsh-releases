@@ -1,6 +1,6 @@
 # DIALCRSH downloads
 
-Crash tracker: reads the BBS crash logs and names the likely culprits
+Crash tracker: finds out why the BBS crashed, in the BBS and in Windows
 
 A tool for The Major BBS / Worldgroup **v10**, by Marc (Dialsoft) and Claude (Anthropic AI).
 Every file it installs is prefixed `DIAL`; the installer works only inside your BBS folder (default `C:\BBSV10`) and comes with an uninstaller.

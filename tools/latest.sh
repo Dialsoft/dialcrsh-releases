@@ -10,6 +10,7 @@
 # so v0.16 beats v0.9). The date comes from that version's heading in
 # RELEASE_NOTES.md ("## v0.16 (2026-12-20) ..."), the description from its
 # first "> " line.
+# setup_sha256 lets DIALCRSH check an update of itself before it starts it.
 # By Marc (Dialsoft) and Claude (Anthropic AI).
 # ---------------------------------------------------------------------------
 set -e
@@ -30,6 +31,7 @@ cat > latest.json <<JSON
   "published": "$DATE",
   "setup": "$U/$TAG-Setup.exe",
   "setup_size": $(wc -c < "$D/$TAG-Setup.exe"),
+  "setup_sha256": "$(sha256sum "$D/$TAG-Setup.exe" | cut -d' ' -f1)",
   "zip": "$U/$TAG.zip",
   "zip_size": $(wc -c < "$D/$TAG.zip"),
   "release": "https://github.com/$REPO/releases/tag/$TAG",
@@ -37,4 +39,5 @@ cat > latest.json <<JSON
   "install": "https://raw.githubusercontent.com/$REPO/main/INSTALL.TXT"
 }
 JSON
+rm -f updating.json      # dialsoft.com stops saying "Live updating"
 echo "latest.json -> v$VER"
